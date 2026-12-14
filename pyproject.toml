@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "net-ids"
+version = "1.0.0"
+description = "Network Intrusion Detection & PCAP Threat Hunting Engine mapped to MITRE ATT&CK"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Warinthon Tosak", email = "pangpondtosak@gmail.com" }]
+dependencies = [
+    "scapy>=2.6.0",
+    "PyYAML>=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+    "bandit>=1.8.0",
+]
+
+[project.scripts]
+net-ids = "net_ids.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]

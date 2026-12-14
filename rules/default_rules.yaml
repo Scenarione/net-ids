@@ -1,0 +1,30 @@
+# Default detection thresholds for net-ids (MITRE ATT&CK mapped)
+
+port_scan:
+  syn_unique_ports_threshold: 12
+  stealth_flags_threshold: 5       # FIN / Xmas / Null scan packets
+  window_seconds: 60.0
+
+arp_spoof:
+  enabled: true
+  min_mac_changes: 1               # Alert on any IP -> MAC conflict within capture
+
+dns_tunneling:
+  min_entropy: 3.6                 # Shannon entropy of left-most subdomain label
+  min_label_length: 28             # Suspiciously long encoded subdomain label
+  min_suspicious_queries: 3        # Avoid single CDN/UUID false positives
+
+c2_beaconing:
+  min_connections: 6
+  min_interval_seconds: 2.0
+  max_interval_seconds: 300.0
+  max_jitter_cv: 0.15              # Coefficient of variation (std/mean) <= 15%
+
+cleartext_creds:
+  enabled: true
+  monitored_ports: [21, 23, 80, 110, 143, 8080]
+
+auth_bruteforce:
+  target_ports: [22, 3389, 21, 23]
+  min_attempts: 10
+  window_seconds: 60.0
